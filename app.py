@@ -42,6 +42,9 @@ def init_database():
     conn.commit()
     conn.close()
 
+# Initialize database on startup (runs under both Gunicorn and direct execution)
+init_database()
+
 def get_db():
     """Get database connection"""
     conn = sqlite3.connect(DB_FILE)
